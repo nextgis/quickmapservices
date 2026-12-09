@@ -267,7 +267,7 @@ class DataSourceSerializer:
             ds.wms_url, ds.wms_params, ds.wms_url_params = (
                 parse_wms_url_parameter(
                     json_data["url"],
-                    json_data["params"],
+                    json_data.get("params", ""),
                     (ds.wms_layers is not None),
                 )
             )
